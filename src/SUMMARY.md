@@ -64,6 +64,7 @@
     - [技術付録：非同期サムネイルの状態モデル](software-engineering/ai-coding-design-patterns/appendix-thumbnail-state.md)
     - [参考文献と関連資料](software-engineering/ai-coding-design-patterns/07-references.md)
   - [バイブ・コーディングの可能性と限界](software-engineering/vibe-coding-benefits-risks/README.md)
+  - [AI時代のVertical Slice Architecture再考](software-engineering/vsa-domain-knowledge.md)
 - [Programming Languages](programming/README.md)
   - [AIコーディング時代の型システムと形式検証](programming/type-systems-and-formal-verification/README.md)
     - [前編：AIコーディングと静的型付け](programming/type-systems-and-formal-verification/01-type-systems.md)
