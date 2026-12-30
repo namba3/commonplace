@@ -13,7 +13,36 @@
 
 編集原則は[編集・公開ポリシー](EDITORIAL_POLICY.md)のVisual Explanation by Designを参照します。図表の必要性と形式を記事の構成段階で検討します。
 
-- SVG原本は `src/assets/images/<category>/<article-slug>/<figure-slug>.svg` に配置し、記事中から相対パスで参照します。例：`src/ai/example/01-architecture.md` から `../../assets/images/ai/example/model-architecture.svg`。画像の参照先と出力先を検証します。編集可能なSVGはGit管理し、ビルド生成物を原本にしません。
+### 画像資産の配置
+
+記事・連載固有の画像は記事のそば、独立した記事・連載間で共有する画像やサイト共通の画像は共通資産領域に置くハイブリッド方式を採用します。
+
+| 利用範囲 | 原本の配置 | Markdownからの参照例 |
+|---|---|---|
+| 1つの連載・複数章の記事 | `src/<category>/<article-slug>/assets/<figure-slug>.svg` | 同じ階層の章から `assets/model-architecture.svg` |
+| カテゴリ直下の単一Markdown記事 | `src/<category>/assets/<article-slug>/<figure-slug>.svg` | `assets/example/model-architecture.svg` |
+| 独立した記事・連載間で再利用する画像・サイト共通画像 | `src/assets/images/<figure-slug>.svg`（必要なら用途別サブディレクトリ） | `src/ai/example/01-architecture.md` から `../../assets/images/<figure-slug>.svg` |
+
+例えば、連載のMarkdownと図は次のように配置します。
+
+```text
+src/
+├── ai/
+│   └── example/
+│       ├── 01-architecture.md
+│       ├── 02-inference.md
+│       └── assets/
+│           └── model-architecture.svg
+└── assets/
+    └── images/
+        └── site-common-figure.svg
+```
+
+- 編集可能なSVG原本はGit管理し、ビルド生成物を原本にしません。PNGなどの記事固有画像も同じ所有境界を用います。
+- 独立した記事・連載をまたいで再利用する必要が生じた場合は、共有意図に合わせて共通領域へ移し、すべての参照を更新します。同一画像を複製して同期する運用は避けます。
+- 記事や画像の移動・削除では参照元と参照先を照合し、共用画像を誤って削除しないようにします。Markdownと画像は相対パスで記述し、ソースとmdBook出力後の参照先を検証します。公開済み画像URLの変更は他の記事や外部参照への影響を検討します。
+
+### 図表の確認
 - Mermaidは記事内のコードブロックとしてソースを維持します。Markdown表の列、単位、値と本文との整合も確認します。重要な情報は本文・代替テキストからも取得できるようにします。
 - SVGは `viewBox`、文字サイズ、余白、コントラスト、外部リソースや実行コードがないことを確認し、プレビューで狭幅・ライト／ダーク両テーマを確認します。図表の意味・出典・比較条件・実測／模式図の区別をレビューし、外部資料の権利も確認します。
 - mdBookビルド後には、画像の参照先が正しい公開パスに出力され、ブラウザーで実際に表示できることを確認します。未実施の確認はPRで明示し、記事本文に作業ログを残しません。

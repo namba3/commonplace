@@ -14,10 +14,10 @@
 
 [Visual Explanation by Design](../docs/EDITORIAL_POLICY.md)に沿い、読者の理解を助ける図表を検討します（この案内は公開時に記事本文から除きます）。概念・数理・詳細なモデル構造・グラフはSVG、処理・状態遷移・シーケンスはMermaid、正確な比較はMarkdown表を優先します。
 
-SVGは `src/assets/images/<category>/<article-slug>/` に編集可能な原本を置き、記事から相対パスで参照します。例（配置に応じてパスを調整）：
+SVGは記事・連載固有の `assets/` に編集可能な原本を置き、独立した記事・連載をまたいで再利用する画像は `src/assets/images/` に置きます。記事の相対パスで参照します。例（連載記事の章から。同カテゴリ直下の単一記事の場合は `assets/<article-slug>/model-architecture.svg`）：
 
 ```markdown
-![モデル構造の説明](../../assets/images/ai/example/model-architecture.svg)
+![モデル構造の説明](assets/model-architecture.svg)
 ```
 
 Mermaidの例：
