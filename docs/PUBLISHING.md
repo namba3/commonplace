@@ -9,6 +9,15 @@
 5. 公開前に人が内容と出典をレビュー・校正します。ビルド成功は公開承認を意味しません。
 6. Pull Requestで変更を確認し、`main` に取り込むとPagesへデプロイされます。
 
+## 図表の配置と公開前確認
+
+編集原則は[編集・公開ポリシー](EDITORIAL_POLICY.md)のVisual Explanation by Designを参照します。図表の必要性と形式を記事の構成段階で検討します。
+
+- SVG原本は `src/assets/images/<category>/<article-slug>/<figure-slug>.svg` に配置し、記事中から相対パスで参照します。例：`src/ai/example/01-architecture.md` から `../../assets/images/ai/example/model-architecture.svg`。画像の参照先と出力先を検証します。編集可能なSVGはGit管理し、ビルド生成物を原本にしません。
+- Mermaidは記事内のコードブロックとしてソースを維持します。Markdown表の列、単位、値と本文との整合も確認します。重要な情報は本文・代替テキストからも取得できるようにします。
+- SVGは `viewBox`、文字サイズ、余白、コントラスト、外部リソースや実行コードがないことを確認し、プレビューで狭幅・ライト／ダーク両テーマを確認します。図表の意味・出典・比較条件・実測／模式図の区別をレビューし、外部資料の権利も確認します。
+- mdBookビルド後には、画像の参照先が正しい公開パスに出力され、ブラウザーで実際に表示できることを確認します。未実施の確認はPRで明示し、記事本文に作業ログを残しません。
+
 ## Mermaid図
 
 Mermaidを使う開発環境では、mdBook 0.5.4と `mdbook-mermaid` 0.17.1を固定して使います。
