@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 340" role="img" aria-labelledby="title description">
+<title id="title">残差ブロックの主経路と更新計算経路</title>
+<desc id="description">入力状態x_lを恒等経路で加算点に運び、別の経路で計算したF_l(x_l)を加えると次の状態x_{l+1}になる。単純化した残差ブロック。</desc>
+<style>
+text{font-family:"Noto Sans CJK JP","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;fill:#20374d;font-size:20px;font-weight:500}
+.heading{font-size:26px;font-weight:700;fill:#17364d}
+.label{font-size:22px;font-weight:700;fill:#20374d}
+.note{font-size:19px;fill:#3c536a}
+.small{font-size:19px;fill:#3c536a}
+.teal{fill:#076780;font-weight:700}
+.orange{fill:#a84522;font-weight:700}
+.math{font-family:"Noto Sans","DejaVu Sans",sans-serif;font-style:italic;font-weight:600}
+</style>
+<rect width="660" height="340" rx="20" fill="#f1f5f9"/>
+<rect x="1" y="1" width="658" height="338" rx="19" fill="none" stroke="#9dafbf" stroke-width="2"/>
+<text x="24" y="40" class="heading" text-anchor="start" >ResNet：状態に更新量を加える</text><rect x="20" y="62" width="620" height="218" rx="16" fill="#fff" stroke="#cbd7df" stroke-width="1.5" /><text x="42" y="95" class="label" text-anchor="start" >更新計算経路（Computational Branch）</text><rect x="242" y="110" width="176" height="62" rx="10" fill="#f7dfd0" stroke="#d0a18d" stroke-width="1.5" /><text x="330" y="136" class="label" text-anchor="middle" >Fₗ(xₗ)</text><text x="330" y="158" class="small" text-anchor="middle" >更新量</text><text x="42" y="205" class="note" text-anchor="start" >主経路（Identity / Skip）</text><rect x="35" y="218" width="102" height="43" rx="10" fill="#e0f2f5" stroke="#80bdc6" stroke-width="1.5" /><text x="86" y="246.5" class="label" text-anchor="middle" >xₗ</text><line x1="137" y1="239" x2="525" y2="239" stroke="#0c7492" stroke-width="3" /><path d="M515 234 L525 239 L515 244" fill="none" stroke="#0c7492" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="167" cy="239" r="4" fill="#0c7492" stroke="#0c7492" stroke-width="2"/><line x1="167" y1="239" x2="167" y2="141" stroke="#b65225" stroke-width="2.7" /><line x1="167" y1="141" x2="240" y2="141" stroke="#b65225" stroke-width="2.7" /><path d="M230 136 L240 141 L230 146" fill="none" stroke="#b65225" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/><line x1="418" y1="141" x2="547" y2="141" stroke="#b65225" stroke-width="2.7" /><line x1="547" y1="141" x2="547" y2="218" stroke="#b65225" stroke-width="2.7" /><path d="M552 208 L547 218 L542 208" fill="none" stroke="#b65225" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="547" cy="239" r="20" fill="#fff" stroke="#334e68" stroke-width="2"/><text x="547" y="246" class="label" text-anchor="middle" >+</text><line x1="567" y1="239" x2="585" y2="239" stroke="#334e68" stroke-width="2.7" /><path d="M575 234 L585 239 L575 244" fill="none" stroke="#334e68" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/><text x="608" y="246" class="math" text-anchor="middle" >xₗ₊₁</text><text x="24" y="310" class="note" text-anchor="start" >xₗ₊₁ = xₗ + Fₗ(xₗ)　※加算後の活性化等は省略。</text>
+</svg>
