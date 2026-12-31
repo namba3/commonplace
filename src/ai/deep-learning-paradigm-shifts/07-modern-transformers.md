@@ -1,6 +1,6 @@
 # 第7章 Transformerの構成要素と応用
 
-作成日：2026-10-12 / 更新日：2026-10-13
+作成日：2026-10-12 / 更新日：2026-12-31
 
 ここまで扱ったのは、2017年の原型から引き継がれた基本思想である。現代のTransformerには、学習安定性、生成速度、多様な条件付け、モダリティ統合などに合わせた多くの変種がある。
 
@@ -34,6 +34,10 @@ Attentionは入力に依存して情報を混ぜ、FFNは各位置のチャネ�
 
 これらの差は「知能の有無」ではなく、**どのトークンがどのトークンを参照できるか**という情報流の設計にある。BERTは双方向表現学習の代表例である。[Devlin et al. (2019)](https://arxiv.org/abs/1810.04805)。
 
+![縦はQuery、横はKey。双方向は全位置、Causalは現在と過去、Crossは別系列を参照できる例。](./assets/attention-mask-comparison.svg)
+
+図：Attentionの参照可能性を行列で比較。Encoder-Decoderは双方向・Causal・Crossを組み合わせる。
+
 さらに、画像と文章などを一系列へ並べてマスクを設計する方法もあれば、Cross-Attentionで別の条件系列を参照する方法もある。**マスクは計算可能な依存関係を規定する設計要素**である。
 
 ## 7.3 現代的な構成要素
@@ -54,6 +58,10 @@ Attentionは入力に依存して情報を混ぜ、FFNは各位置のチャネ�
 
 Decoder型モデルが生成済みトークンのKey/Valueを再利用する場合、KV Cacheの保存量が推論メモリに影響する。GQAは複数のQuery headでKey/Value headを共有し、品質とキャッシュ量・帯域のバランスを調整する。[Ainslie et al. (2023)](https://aclanthology.org/2023.emnlp-main.298/)。ただし、KV Cacheの存在自体はGQA固有ではない。
 
+![4 Query headに対してKV headが4、2、1個の構成を比較する。](./assets/kv-head-sharing.svg)
+
+図：Query head数を揃えた例。KV Cacheの保存量はKV head数に依存するが、モデル全体のメモリや品質の比率ではない。
+
 ### FFNは「知識の貯蔵庫」だけではない
 
 位置ごとのFFNは、入力表現 \\(x\\) に対して非線形関数 \\(F(x)\\) を計算する。特定のニューロンと知識の対応を分析する研究はあるものの、FFNを事実の単純な辞書、Attentionを検索エンジンと固定的に解釈するのは過度の単純化だ。Attentionも内容を変換し、FFNも関係性の表現に寄与する。
@@ -63,6 +71,10 @@ Decoder型モデルが生成済みトークンのKey/Valueを再利用する場�
 ViTは画像パッチをトークンとして扱い、Transformerの基本ブロックを画像分類へ適用した。[Dosovitskiy et al. (2021)](https://arxiv.org/abs/2010.11929)。DiTは画像潜在表現のパッチをTransformerで処理し、条件付き生成へ展開した。[Peebles & Xie (2023)](https://openaccess.thecvf.com/content/ICCV2023/html/Peebles_Scalable_Diffusion_Models_with_Transformers_ICCV_2023_paper.html)。
 
 画像生成を例にすれば、同じTransformerブロックが文章生成の次トークン予測ではなく、ノイズや時間条件から速度場・ノイズ・別の生成ターゲットを推定することもある。すなわち、**Transformerの計算基盤は特定の出力形式に固定されていない**。
+
+![文章生成、画像分類、条件付き画像生成でTransformerの表現更新計算を応用する例。](./assets/transformer-modalities.svg)
+
+図：文章・画像・潜在表現で同じ基本計算を利用できるが、タスクの入出力や目的関数、学習済み重みは異なる。
 
 ### 機能の区別は、モジュールの完全分離を意味しない
 
