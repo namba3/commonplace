@@ -1,5 +1,5 @@
 # 参考文献・一次資料
-作成日：2026-11-03 / 更新日：2026-11-03
+作成日：2026-11-03 / 更新日：2026-12-31
 
 ここでは原論文または会議録・著者公開ページを中心に掲げる。**2026年のプレプリントは発表・改訂時点の内容であり、結果が後日更新される可能性がある。会議採択論文、査読前プレプリント、研究プロジェクトページを区別して読む。リンクは原論文・会議録を優先する。**
 
@@ -30,6 +30,11 @@
 - Li et al. (2026), [DeepLoop: Depth Scaling for Looped Transformers](https://arxiv.org/abs/2607.13491) — 反復訪問を踏まえた残差スケーリング。
 - Chen et al. (2026), [Hybrid Latent Attention for Looped Language Models](https://arxiv.org/abs/2610.07940) — KVキャッシュの圧縮と実効スループット。
 - Williams et al. (ICML 2026), [Prioritize the Process, Not Just the Outcome](https://proceedings.mlr.press/v306/williams26b.html) — 潜在反復軌跡への報酬の配分。
+
+- Ladhak et al. (2026), [One Model to Loop Them All: Elastic Latent Recurrence for Language Models](https://arxiv.org/abs/2610.12582v1) — 混合深度学習と可変計算予算。
+- Fishman et al. (2026), [Dory1.0-4B: A Looped Normalized-GPT](https://arxiv.org/abs/2611.03998v1) — nGPTを基礎とする可変深度・自己投機。
+- Ladhak et al. (2026), [Dory2.0 4B: A Looped Language Model That Teaches Itself](https://arxiv.org/abs/2612.47240v1) — GDP、深度条件付け、深度蒸留、自己投機。[補足記事](dory2-recurrent-depth.md)を参照。
+- Wang et al. (2026), [Recurrent Self-Improvement: Dynamic Cross-Loop On-Policy Distillation for Looped Language Models](https://arxiv.org/abs/2610.10623) — 深い自己経路を教師とするLoopOPD。
 
 ## MTP・将来予測・Speculative Decoding
 
