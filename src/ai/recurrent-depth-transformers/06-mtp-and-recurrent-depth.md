@@ -101,6 +101,8 @@ Looped Transformerの浅い反復状態が十分な予測能力を持つなら�
 
 この系統では、反復の途中状態は「最後まで考え終わっていない状態」というだけでなく、**低コストの予測器**として活用できる。ただし、Depth Conditioningで総反復数を途中変更すると浅い状態とTargetの深い実行経路が一致しない場合がある。**Draft経路とTarget経路の整合性**も、単なる候補精度とは別の設計課題である。
 
+[補足：NVIDIA Dory 2.0](dory2-recurrent-depth.md)の§4では、1反復の自己回帰Draftと4反復のTargetによる一括検証を扱う。候補の受理・補正による分布保存と、深度条件が異なる中間状態の再利用範囲を分けて読むことができる。
+
 ### 1.3 将来トークンを正確に当てさせるべきか
 
 MTPの補助損失は、通常のNTPに対して常に有利とは限らない。ICML 2026の[Predicting the Order of Upcoming Tokens Improves Language Modeling](https://proceedings.mlr.press/v306/zuhri26a.html)は、複数のモデル規模とベンチマークで、正確な将来トークンを予測するMTPが一貫して改善しない場合を報告し、将来の**相対的な順序**を学習するToken Order Prediction（TOP）を提案した。

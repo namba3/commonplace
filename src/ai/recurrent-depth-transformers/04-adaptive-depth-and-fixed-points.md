@@ -80,6 +80,8 @@ R_t = g(c_t, b)
 
 2026年10月の[Hybrid Latent Attention for Looped Language Models](https://arxiv.org/abs/2610.07940)は、この難しさを具体的に扱っている。Ouroの4反復モデルを対象に、最近のトークンのKey/Valueを厳密に保持し、古いトークンを圧縮された潜在表現として持つ方式を提案した。論文の実験では、**トークン当たりのキャッシュ量を10.7分の1**とし、対象条件で**デコードスループットを最大7.4倍**改善したと報告する。ただし、追加の学習・注意機構と評価条件に依存し、Recurrent-Depth一般の速度向上率ではない。特にキャッシュを反復深度ごとに別々に持つ単純実装と、保持対象を制限する実装とでは、同じ重み共有アーキテクチャでもメモリ特性が変わり得る。
 
+[補足：NVIDIA Dory 2.0](dory2-recurrent-depth.md)の§5では、Last-loop KV cachingを通常のPer-loop KVと比較し、Attention KVの容量削減と品質の変化を分けている。同一KV方式のもとでTarget分布を保存する自己投機的デコードとは別の最適化である。
+
 ## 2. 固定点は「無駄な反復」だけでなく、計算を省く手掛かりにもなる
 
 固定点への接近は、反復の有用性を疑う理由であると同時に、**途中の軌跡を省略・近似できる可能性**も示す。2026年10月の[Towards Looped Models Done Right, Part II: Rethinking at Fixed Points](https://arxiv.org/abs/2610.06833)は、この点から学習・Prefill・KVキャッシュ・強化学習のコストを分析した。
