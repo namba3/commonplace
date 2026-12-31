@@ -1,6 +1,6 @@
 # 第6章 Transformerの現代的解釈：Residual StreamとComputational Branch
 
-作成日：2026-10-12 / 更新日：2026-10-14
+作成日：2026-10-12 / 更新日：2026-12-31
 
 Transformerを「AttentionとFFNを順に通すネットワーク」とだけ説明すると、もっとも重要な設計の1つが見えなくなる。それは、**情報を運ぶ主経路**と**情報の更新量を計算する経路**が分かれていることである。
 
@@ -67,6 +67,10 @@ x_{l+1} &= u_l + M_l\bigl(N_m(u_l)\bigr)
 
 AttentionもFFNも、主経路そのものを置き換えるのでなく、**同じ主経路へ書き込む更新器**として見ることができる。もちろんブロックの実装にはPost-Norm、Parallel Attention/MLP、Mixture-of-Expertsなどの変種がある。
 
+![Residual Streamを保ちながらAttentionの更新を加算し、その結果をFFNが読み2回目の更新を加算する。](./assets/pre-norm-two-updates.svg)
+
+図：Pre-Norm型の逐次Attention・FFNを、共通の状態を読み書きする二つの更新器として示す。
+
 ## 6.4 AttentionのQKとOV：「どこを読むか」と「何を書き込むか」
 
 線形写像を列ベクトルへ作用させる約束で、バイアスや正規化などを省いたあるAttention headの出力を簡略化して
@@ -92,6 +96,10 @@ a&#95;{ij}^{(h)}=\operatorname{softmax}&#95;j
 これは[Transformer Circuits](https://transformer-circuits.pub/2021/framework/index.html) による代表的な解析視点である。*位置を選ぶ*ことと*書き込む内容*を概念上区別できる点が重要だ。ただし実モデルでは入力・正規化・学習パラメータを通じて相互依存し、完全に独立した機能モジュールではない。
 
 また、Multi-Head Attentionの複数headは、それぞれの出力を射影して最終的に和へまとめられる。**headごとに異なる更新を提案し、主経路へ加算する**と捉えると、Transformerの加法的な構造が見える。
+
+![QueryとKeyは参照重みを決め、Valueと出力射影が加算する更新ベクトルを生成する。](./assets/attention-qk-ov.svg)
+
+図：QK側は位置の参照重み、OV側は書き込む内容を担う。重みだけでは更新ベクトルの符号・寄与は決まらない。
 
 ### 更新が読み書きするのは共通の座標空間
 
@@ -151,6 +159,10 @@ x_{l+1}=N(x_l+F_l(x_l))
 
 である。両者は**等価ではない**。特に正規化を通る勾配や初期の学習安定性が変わる。[Xiong et al. (2020)](https://proceedings.mlr.press/v119/xiong20b.html) はこの違いを理論・実験の両面から検討している。
 
+![Pre-Normでは正規化が更新側、Post-Normでは加算後の主経路に入る。](./assets/pre-post-norm-comparison.svg)
+
+図：Pre-NormとPost-Normの経路の違い。後者では加算後の状態も正規化される。
+
 「Residual Streamは何も処理しない加算器」という表現は、**Pre-Norm型で正規化を更新ブランチの内部へ位置づけるときに特に直感的**である。Post-Normや特殊なブロックまで含めて主経路が必ず完全なIdentityであると一般化すべきではない。
 
 ## 6.8 GateとAdaLN：更新を書き込む量を制御する
@@ -175,6 +187,10 @@ x_{l+1}=x_l+g_l\odot F_l(N(x_l))
 - **Residual Gate**：計算された更新を主経路へどれだけ反映するか。
 
 両者は代替物ではなく、役割の異なる制御機構である。
+
+![Attention重みは情報の参照配分、Residual Gateは計算後の更新の反映量を制御する。](./assets/attention-vs-residual-gate.svg)
+
+図：Attention内部の参照制御と残差出力のGateは異なる。Gateが0の加算型ブロックでは状態をそのまま継承する。
 
 ## 6.9 動的系とのアナロジー
 
