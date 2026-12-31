@@ -72,6 +72,7 @@
     - [前編：AIコーディングと静的型付け](programming/type-systems-and-formal-verification/01-type-systems.md)
     - [後編：依存型・Lean 4・形式証明](programming/type-systems-and-formal-verification/02-dependent-types-and-formal-verification.md)
     - [補足：主要21言語・22比較区分](programming/type-systems-and-formal-verification/language-overview.md)
+    - [補足：Anthropic Rattle――AIが書くコードを、証明によって検査する](programming/type-systems-and-formal-verification/anthropic-rattle-formal-verification.md)
   - [Rustは何を再設計したのか](programming/rust-language/README.md)
     - [第1部：Cの構文とMLの思想](programming/rust-language/01-heritage-and-binding.md)
     - [第2部：所有権・式志向・型推論](programming/rust-language/02-ownership-and-expressions.md)

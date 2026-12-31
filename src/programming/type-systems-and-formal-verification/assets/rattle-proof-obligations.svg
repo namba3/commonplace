@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 610" role="img" aria-labelledby="title desc">
+<title id="title">分岐の証明義務からAnTTの検査へ</title><desc id="desc">最大値関数の仕様に対し、真の分岐と偽の分岐の仮定を別々に用いて返り値の正しさを証明し、生成されたrecord型のreturnsフィールドにまとめる。</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#64748b"/></marker><style>text{font-family:'Noto Sans CJK JP',sans-serif;fill:#172b4d}.title{font-size:27px;font-weight:700}.label{font-size:19px;font-weight:650}.body{font-size:17px}.small{font-size:15px;fill:#475569}.card{fill:#fff;stroke:#94a3b8;stroke-width:1.6}.blue{fill:#e0f2fe;stroke:#0284c7;stroke-width:1.6}.green{fill:#ecfdf5;stroke:#059669;stroke-width:1.6}.purple{fill:#ede9fe;stroke:#7c3aed;stroke-width:1.6}.arrow{fill:none;stroke:#64748b;stroke-width:2.3;marker-end:url(#a)}</style></defs>
+<rect width="1120" height="610" rx="16" fill="#f8fafc"/>
+<text x="560" y="42" text-anchor="middle" class="title">最大値関数の証明義務</text>
+<text x="560" y="70" text-anchor="middle" class="small">公式の max の例を基にした概念図：任意の x, y に対して証明する</text>
+<rect x="300" y="94" width="520" height="78" rx="12" class="blue"/>
+<text x="560" y="124" text-anchor="middle" class="label">契約：result = larger(x, y)</text><text x="560" y="150" text-anchor="middle" class="body">実装：x &lt; y で分岐</text>
+<path d="M560 172V190H284V213" class="arrow"/><path d="M560 172V190H836V213" class="arrow"/>
+<rect x="52" y="215" width="464" height="140" rx="12" class="card"/>
+<rect x="604" y="215" width="464" height="140" rx="12" class="card"/>
+<text x="284" y="248" text-anchor="middle" class="label">真の分岐：x &lt; y</text><text x="284" y="278" text-anchor="middle" class="body">返り値 y</text><text x="284" y="307" text-anchor="middle" class="body">ゴール：y = larger(x, y)</text><text x="284" y="333" text-anchor="middle" class="small">分岐の仮定で証明を探索</text>
+<text x="836" y="248" text-anchor="middle" class="label">偽の分岐：x ≥ y</text><text x="836" y="278" text-anchor="middle" class="body">返り値 x</text><text x="836" y="307" text-anchor="middle" class="body">ゴール：x = larger(x, y)</text><text x="836" y="333" text-anchor="middle" class="small">分岐の仮定で証明を探索</text>
+<path d="M284 355V375H560V397" class="arrow"/><path d="M836 355V375H560" fill="none" stroke="#64748b" stroke-width="2.3"/>
+<rect x="270" y="399" width="580" height="78" rx="12" class="purple"/>
+<text x="560" y="429" text-anchor="middle" class="label">needs.max-needs：returns の証明項</text><text x="560" y="454" text-anchor="middle" class="body">両方の分岐を場合分けでまとめる</text>
+<path d="M560 477V499" class="arrow"/>
+<rect x="270" y="501" width="580" height="65" rx="12" class="green"/>
+<text x="560" y="530" text-anchor="middle" class="label">AnTT：要求された型に一致するか検査</text><text x="560" y="551" text-anchor="middle" class="small">証明探索が成功したという自己申告ではない</text>
+<text x="560" y="593" text-anchor="middle" class="small">命題の妥当性・処理系の信頼前提・実機の挙動は別の確認対象</text>
+</svg>
