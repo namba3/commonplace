@@ -1,5 +1,5 @@
 # 第1回：隣接層の類似性とResidual Stream――何が反復を示唆するのか
-作成日：2026-11-03 / 更新日：2026-11-03
+作成日：2026-11-03 / 更新日：2026-12-31
 
 > **この回の問い：** Looped Transformerを説明する前に、通常のTransformerに見られる2つの観察を確かめる。重みの類似性は共有の可能性を、Residual Streamの連続性は状態更新としての解釈を示唆する。しかし、その2つだけでは重み共有が最適だとは結論できない。
 
@@ -98,6 +98,10 @@ ACL 2024の[Your Transformer is Secretly Linear](https://aclanthology.org/2024.a
 \\]
 
 となる。更新量が相対的に小さいだけでも、隣接状態の類似度は自然に高くなる。
+
+![残差更新とコサイン類似度の幾何学](./assets/residual-cosine-geometry.svg)
+
+図：説明用の2次元例。直交する更新でも、元の状態に対して更新が小さければ類似度は約0.981となる。実モデルの測定値ではない。
 
 それでも、ある小さな部分空間の変化が最終的な予測を決定する可能性はある。また[LLM Layers Immediately Correct Each Other](https://proceedings.neurips.cc/paper_files/paper/2025/hash/cb574f092013f886fe0b93d295aa402e-Abstract-Conference.html)は、隣接層が互いの残差更新を打ち消す振る舞いを報告した。
 
