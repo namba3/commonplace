@@ -195,6 +195,10 @@ AIコーディングでは、証明を構築する人間のコストをAIが一�
 ただし、最終的に重要なのは「何を証明するか」です。**仕様を定義し、正しさの前提をレビューする役割**は、これまで以上に重要になるでしょう。
 
 
+### 関連記事
+
+- [Anthropic Rattle：AIが書くコードを、証明によって検査するプログラミング言語](anthropic-rattle-formal-verification.md) — Rust風の言語に契約と証明を統合し、MIRから機械語への保証を目指す研究。
+
 ### 参考資料
 
 - [Lean 4: Dependent Type Theory](https://lean-lang.org/theorem_proving_in_lean4/Dependent-Type-Theory/)
