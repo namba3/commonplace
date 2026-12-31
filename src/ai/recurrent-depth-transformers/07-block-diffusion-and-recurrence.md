@@ -1,5 +1,5 @@
 # 第7回：Block DiffusionとRecurrent-Depth――2種類の反復は補完するか
-作成日：2026-11-03 / 更新日：2026-11-03
+作成日：2026-11-03 / 更新日：2026-12-31
 
 > **この回の問い：** Block Diffusionは未確定の複数出力位置を反復修正し、Recurrent-Depthは各計算ステップ内部の隠れ状態を反復更新する。この回では両者の違いを定式化し、LoopMDMや並列サンプラー、Denoising段階ごとの計算配分を考える。
 
@@ -44,6 +44,10 @@ flowchart LR
 Denoisingで用いられる遷移は、確率的なマスク解除や条件付き分布に依存する。一方、Recurrent Coreは通常、連続値の隠れ状態を更新する。したがって**Denoisingの1ステップ＝Coreの1反復**と置くことはできない。
 
 もっとも、両者を組み合わせると、1つのDenoisingステップ内でRecurrent Coreを複数回実行できる。
+
+![Denoisingの外側ステップとCoreの内側反復](./assets/denoising-inner-depth-grid.svg)
+
+図：3段階に2・4・2回のCore反復を割り当てた架空の例。最適な計算配分を示した実験結果ではない。
 
 \\[
 H_{b,s,r+1}=F_\theta(H_{b,s,r};X_b^{(s)},C_{<b},s)
@@ -91,6 +95,10 @@ LoopMDMとは別のアプローチもある。
 ### 2.3 ブロック境界と大域的一貫性
 
 Block Diffusionには固有のトレードオフがある。多くの構成では、**すでに確定したブロックを、後続ブロックの生成時に自由には修正できない**。現在のブロックを深く計算できても、前ブロックの誤りや長距離の制約違反が自動で解消するとは限らない。
+
+![確定済みブロックと修正可能な範囲](./assets/block-boundary-revision.svg)
+
+図：一般的な確定境界を示す概念図。再修正範囲を変更する場合は確率分解やキャッシュの契約も見直す。
 
 2026年の[Diffusion In Diffusion](https://arxiv.org/abs/2601.13599)は、小ブロックで下書きを作った後、より広い視野で再修正する方法を提案している。またICML 2026の[Set Diffusion](https://proceedings.mlr.press/v306/arriola26a.html)は、固定長ブロックではなく柔軟な位置集合を生成対象とし、生成順序やKVキャッシュ更新の自由度を広げる。
 
