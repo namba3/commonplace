@@ -37,6 +37,7 @@
     - [第8回：Recurrent-Depth × MTP × Block Diffusion――統合設計の条件](ai/recurrent-depth-transformers/08-joint-architecture.md)
     - [第9回：何を実証すればよいのか――評価設計と今後の展望](ai/recurrent-depth-transformers/09-evaluation-and-outlook.md)
     - [補足：NVIDIA Dory 2.0――反復深度を計算予算に変える言語モデル](ai/recurrent-depth-transformers/dory2-recurrent-depth.md)
+    - [補足：固定反復型Transformer――MOBIUS-1 FlashとAgnes 3.1 Flash](ai/recurrent-depth-transformers/fixed-depth-transformers-mobius-agnes.md)
     - [参考文献・一次資料](ai/recurrent-depth-transformers/references.md)
   - [AIはなぜ情報を隠したのか](ai/cyclegan-steganography/README.md)
     - [第1章：消えたはずの情報が復元された](ai/cyclegan-steganography/01-the-missing-information.md)

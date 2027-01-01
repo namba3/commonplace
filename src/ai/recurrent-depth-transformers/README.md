@@ -1,5 +1,5 @@
 # Transformerの深さは「反復」に変わるのか
-作成日：2026-11-03 / 更新日：2026-12-31
+作成日：2026-11-03 / 更新日：2027-01-01
 
 調査対象資料：本編は2026-11-03時点、補足は個別記事の出典時点。
 
@@ -43,6 +43,7 @@ flowchart TB
 - [第8回：Recurrent-Depth × MTP × Block Diffusion――統合設計の条件](08-joint-architecture.md)
 - [第9回：何を実証すればよいのか――評価設計と今後の展望](09-evaluation-and-outlook.md)
 - [補足：NVIDIA Dory 2.0――反復深度を計算予算に変える言語モデル](dory2-recurrent-depth.md) — 2026年12月の実例。深度条件付け、深度蒸留、自己投機的デコーディング、KVキャッシュを一体として考える。
+- [補足：固定反復型Transformer――MOBIUS-1 FlashとAgnes 3.1 Flash](fixed-depth-transformers-mobius-agnes.md) — 固定反復の配置、状態の更新、判断と生成という出力の違いを比較する。
 - [参考文献・一次資料](references.md)
 
 ## なぜ9回に分けたのか
