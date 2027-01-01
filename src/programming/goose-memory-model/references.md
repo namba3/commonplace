@@ -1,10 +1,10 @@
 # 参考資料
 
-作成日：2026-11-02 / 更新日：2026-11-03
+作成日：2026-11-02 / 更新日：2027-01-01
 
 [← シリーズ目次](./)
 
-以下は主に一次資料であり、本文中の番号に対応する。Gooseに関する一次資料は開発元自身の説明であり、独立した検証の代わりにはならない。リンク先の内容は開発に伴って更新される可能性がある。確認基準日：2026年10月31日。過去の研究経緯は、開発元の先行技術調査と外部文献を区別して読む必要がある。
+以下は主に一次資料であり、本文中の番号に対応する。Gooseに関する一次資料は開発元自身の説明であり、独立した検証の代わりにはならない。リンク先の内容は開発に伴って更新される可能性がある。基礎資料の確認基準日：2026年10月31日。資料29〜32は2026年12月末の処理系更新に関する追加資料。過去の研究経緯は、開発元の先行技術調査と外部文献を区別して読む必要がある。
 
 1. <a id="ref-1"></a>**Goose**, [The Goose Language — Specification (v4 draft)](https://aardappel.github.io/goose/docs/goose_spec.html) — Data Stack、型・参照・寿命、安全性、並行処理、未実装事項。
 2. <a id="ref-2"></a>**Goose**, [The Goose Compiler: Implementation Notes](https://aardappel.github.io/goose/docs/implementation.html) — コンパイラ、Cコード生成、ランタイム、仮想アドレス予約、制約。
@@ -34,3 +34,8 @@
 26. <a id="ref-26"></a>**Goose**, [Documentation Index](https://aardappel.github.io/goose/docs/index.html) — 実装済み資料と、Wasm・Coroutine等の設計提案の一覧。
 27. <a id="ref-27"></a>**cppreference**, [std::pmr::monotonic_buffer_resource](https://en.cppreference.com/cpp/memory/monotonic_buffer_resource) — C++17以降の一括解放型メモリリソース。
 28. <a id="ref-28"></a>**Goose**, [Prior art: the nearest memory models, and what is new](https://aardappel.github.io/goose/docs/design/prior_art.html) — 2026年10月の開発元による先行研究整理。ML Kit、GNU obstacks、ParaSail、CのArena等との比較。**開発元の調査であり独立レビューではない**。
+
+29. <a id="ref-29"></a>**Goose**, [Goose v2026.8 Release](https://github.com/aardappel/goose/releases/tag/v2026.8) — 2026年12月30日 UTC公開。配布物と変更履歴。
+30. <a id="ref-30"></a>**Goose**, [PR #648](https://github.com/aardappel/goose/pull/648) — 境界検査消去の不具合修正。
+31. <a id="ref-31"></a>**Goose**, [PR #654](https://github.com/aardappel/goose/pull/654) — 22箇所の仕様違反を追跡する期待失敗テスト41件の追加。修正件数ではない。
+32. <a id="ref-32"></a>**Goose**, [PR #679](https://github.com/aardappel/goose/pull/679) — #648で修正されたテストの期待失敗指定の解除。
