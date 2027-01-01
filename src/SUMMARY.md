@@ -68,6 +68,7 @@
   - [バイブ・コーディングの可能性と限界](software-engineering/vibe-coding-benefits-risks/README.md)
   - [AI時代のVertical Slice Architecture再考](software-engineering/vsa-domain-knowledge.md)
   - [仕様という名の怪物](software-engineering/specification-monster.md)
+  - [プログラミングの本質は設計である ── Code as DesignからAIコーディングへ](software-engineering/code-as-design.md)
 - [Programming Languages](programming/README.md)
   - [AIコーディング時代の型システムと形式検証](programming/type-systems-and-formal-verification/README.md)
     - [前編：AIコーディングと静的型付け](programming/type-systems-and-formal-verification/01-type-systems.md)
