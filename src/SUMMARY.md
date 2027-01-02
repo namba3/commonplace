@@ -2,6 +2,8 @@
 
 [ホーム](README.md)
 
+# 深掘り記事（In-depth）
+
 - [AI / Deep Learning](ai/README.md)
   - [Deep Learningのパラダイムシフト](ai/deep-learning-paradigm-shifts/README.md)
     - [はじめに：Deep Learningは何を変えたのか](ai/deep-learning-paradigm-shifts/00-introduction.md)
@@ -101,5 +103,11 @@
     - [第5章：依存型](computer-science-theory/mathematics-of-computing/05-math-foundations-ai-dependent-types.md)
     - [第6章：RustからLeanへ](computer-science-theory/mathematics-of-computing/06-math-foundations-ai-languages.md)
     - [第7章：形式検証と信頼境界](computer-science-theory/mathematics-of-computing/07-math-foundations-ai-proof-verification.md)
+# 技術ニュース（Tech News）
+
+- [技術ニュース・時系列アーカイブ](news/README.md)
+
+# サイト情報
+
 - [このサイトについて](legal/README.md)
   - [サードパーティライセンス](legal/third-party.md)

@@ -61,7 +61,12 @@ Pagefindは `package-lock.json` で1.5.2に固定し、日本語の単語分割�
 
 ## 記事の管理
 
-記事は `src/` の各カテゴリに追加し、`src/SUMMARY.md` に登録します。記事テンプレートは [`templates/article.md`](templates/article.md)、AI利用と出典の方針は [`docs/EDITORIAL_POLICY.md`](docs/EDITORIAL_POLICY.md) にあります。
+記事は目的に応じて2系統に分け、`src/SUMMARY.md` に登録します。
+
+- **深掘り記事（In-depth）**：原理・設計思想・体系的な解説を既存の分野別カテゴリに蓄積します。
+- **技術ニュース（Tech News）**：新発表・研究成果・技術動向を `src/news/YYYY/MM/DD/<slug>/` に発表日別で記録します。
+
+関連する記事は相互リンクし、発表時点の記録と長期的に更新する解説を区別します。既存記事のURLは維持します。テンプレートは深掘り記事用の [`templates/article.md`](templates/article.md) とニュース用の [`templates/news-article.md`](templates/news-article.md) を用意しています。分類・出典・AI利用の方針は [`docs/EDITORIAL_POLICY.md`](docs/EDITORIAL_POLICY.md)、日付と索引の運用は [`docs/PUBLISHING.md`](docs/PUBLISHING.md) を参照してください。
 
 ## 著作権・ライセンス
 
